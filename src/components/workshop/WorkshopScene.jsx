@@ -23,7 +23,7 @@ function classify(hit, car, room) {
   let o = hit.object;
   while (o) {
     if (o === room.fluids) return "fluids";
-    if (car.wheels.includes(o)) return "wheels";
+    if (car.wheels?.includes(o)) return "wheels";
     o = o.parent;
   }
   if (car.zoneOf) return car.zoneOf(hit.object, hit.point);

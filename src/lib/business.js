@@ -11,7 +11,7 @@ export const BUSINESS = {
 
   address: "[Shop address]",
   phone: "[Phone number]", // e.g. "+971 50 000 0000"
-  whatsapp: "+91 9778580349", // temporary number; include the country code
+  whatsapp: "+966 54 435 0586", // include the country code
   email: "[Email address]",
   hours: "[Opening hours]",
 
