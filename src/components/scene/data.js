@@ -1,0 +1,38 @@
+// One stage per shop category. `key` must match a model in models.js.
+// `view` is the camera angle [tilt, turn] for its chapter.
+const cat = (name) => `/parts?category=${encodeURIComponent(name)}`;
+
+export const PARTS = [
+  { key: "engine", word: "engines", name: "Engine parts", tab: "Engine", text: "Gaskets, belts, plugs, alternators and mounts.", more: cat("Engine Parts"), view: [0.7, -0.45],
+    story: "Gaskets, belts, spark plugs, coils, alternators and mounts. Send us your engine code or a photo of the part." },
+  { key: "transmission", word: "gearboxes", name: "Transmission & gearbox", tab: "Gearbox", text: "Gearboxes, clutches and driveshafts.", more: cat("Transmission & Gearbox"), view: [0.55, -0.9],
+    story: "Gearboxes, clutch kits, driveshafts and gearbox oil. Tell us manual or automatic, plus your model and year." },
+  { key: "strut", word: "struts", name: "Suspension & steering", tab: "Suspension", text: "Struts, springs, arms and steering parts.", more: cat("Suspension & Steering"), view: [0.45, 0.5],
+    story: "Struts, coil springs, control arms, bushes, tie rods and steering racks for a settled, precise ride." },
+  { key: "brakes", word: "brakes", name: "Brake system", tab: "Brakes", text: "Pads, discs, calipers and master cylinders.", more: cat("Brake System"), view: [0.5, -0.2],
+    story: "Pads, discs, calipers, boosters and master cylinders. Replace pads and discs in pairs for even braking." },
+  { key: "ecu", word: "ECUs", name: "Electrical & electronics", tab: "Electrical", text: "ECUs, fuse boxes, sensors and wiring.", more: cat("Electrical & Electronic Parts"), view: [0.7, 0.3],
+    story: "Engine computers, fuse boxes, relays, sensors, wiring and starters. Send the part number if you have it." },
+  { key: "radiator", word: "radiators", name: "Cooling system", tab: "Cooling", text: "Radiators, fans, hoses and water pumps.", more: cat("Cooling System"), view: [0.4, -0.5],
+    story: "Radiators, cooling fans, hoses, thermostats and water pumps. Overheating is cheaper to fix early." },
+  { key: "ac", word: "A/C compressors", name: "Air conditioning", tab: "A/C", text: "Compressors, condensers and cabin filters.", more: cat("Air Conditioning"), view: [0.55, -1.0],
+    story: "A/C compressors, condensers, hoses, blowers and cabin filters, so the cabin stays cool in summer." },
+  { key: "bonnet", word: "bonnets", name: "Body & exterior", tab: "Body", text: "Bonnets, bumpers, wings and mirrors.", more: cat("Body & Exterior Parts"), view: [0.95, -0.25],
+    story: "Bonnets, bumpers, wings, grilles, mirrors and trim. Send your make, model and year, or a photo of the panel." },
+  { key: "lamps", word: "headlamps", name: "Lighting system", tab: "Lighting", text: "Headlamps, tail lamps and bulbs.", more: cat("Lighting System"), view: [0.2, -0.45],
+    story: "Headlamps, tail lamps, LED and xenon bulbs, indicators and fog lamps, left or right." },
+  { key: "airbox", word: "air filters", name: "Filters & fluids", tab: "Filters", text: "Air, oil, cabin and fuel filters.", more: cat("Filters & Fluids"), view: [0.7, -0.95],
+    story: "Air, oil, cabin and fuel filters, with the right fluids for the same service." },
+  { key: "interior", word: "interiors", name: "Interior accessories", tab: "Interior", text: "Seat covers, mats, steering wheels and trim.", more: cat("Interior Accessories"), view: [1.0, -0.35],
+    story: "Seat covers, floor mats, steering wheel covers, trim and cabin accessories to suit your car." },
+  { key: "exhaust", word: "exhausts", name: "Fuel & exhaust system", tab: "Fuel & exhaust", text: "Manifolds, cats, mufflers and fuel parts.", more: cat("Fuel & Exhaust System"), view: [0.6, -0.8],
+    story: "Exhaust manifolds, catalytic converters, mufflers, fuel rails, injectors and fuel filters." },
+  { key: "turbo", word: "turbos", name: "Performance & tuning", tab: "Performance", text: "Turbos, intakes, exhausts and tuning kits.", more: cat("Performance & Tuning"), view: [0.6, -0.9],
+    story: "Turbochargers, intake kits, intercoolers, performance exhausts and tuning parts for upgraded builds." },
+  { key: "oils", word: "engine oils", name: "Engine oils & fuel treatments", tab: "Oils", text: "Engine oil and fuel additives.", more: cat("Engine Oils & Fuel Treatments"), view: [0.7, 0.5],
+    story: "Engine oils in the right grade for your engine, plus fuel additives and injector cleaners." },
+  { key: "treatments", word: "treatments", name: "Engine treatments", tab: "Treatments", text: "Flushes, cleaners and stop-leak.", more: cat("Engine Treatments"), view: [0.7, -0.6],
+    story: "Engine flush, oil treatments, radiator stop-leak and cleaners to keep an engine running clean." },
+  { key: "roofbox", word: "accessories", name: "Car accessories", tab: "Accessories", text: "Roof boxes, racks, dash cams and more.", more: cat("Car Accessories"), view: [0.45, -0.7],
+    story: "Roof boxes and racks, dash cams, phone holders, air fresheners and everyday accessories." },
+];

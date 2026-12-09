@@ -1,0 +1,335 @@
+{
+  "leads": [],
+  "cms": {
+    "parts": [
+      {
+        "id": "part-001",
+        "sku": "GT2-1001",
+        "name": "Engine Oil Filter",
+        "category": "Filters & Fluids",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/oil-filter.jpg",
+        "blurb": "Spin-on or cartridge oil filter, matched to your engine.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-002",
+        "sku": "GT2-1002",
+        "name": "Engine Air Filter",
+        "category": "Filters & Fluids",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/air-filter.jpg",
+        "blurb": "Panel or round air filter, matched by vehicle and engine.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-003",
+        "sku": "GT2-1003",
+        "name": "Cabin AC Filter",
+        "category": "Filters & Fluids",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/cabin-filter.jpg",
+        "blurb": "Pollen and dust filter for the cabin ventilation system.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-004",
+        "sku": "GT2-1004",
+        "name": "Front Brake Pad Set",
+        "category": "Brake System",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/brake-pads.jpg",
+        "blurb": "Axle set of front pads.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-005",
+        "sku": "GT2-1005",
+        "name": "Brake Disc",
+        "category": "Brake System",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/brake-disc.jpg",
+        "blurb": "Front or rear disc, vented or solid.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-006",
+        "sku": "GT2-1006",
+        "name": "Spark Plug Set",
+        "category": "Engine Parts",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/spark-plugs.jpg",
+        "blurb": "Plugs to the manufacturer's heat range and gap.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-007",
+        "sku": "GT2-1007",
+        "name": "Drive Belt",
+        "category": "Engine Parts",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/drive-belt.jpg",
+        "blurb": "Auxiliary belt for alternator, AC and steering pump.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-008",
+        "sku": "GT2-1008",
+        "name": "Shock Absorber",
+        "category": "Suspension & Steering",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/shock-absorber.jpg",
+        "blurb": "Front or rear damper.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-009",
+        "sku": "GT2-1009",
+        "name": "Car Battery",
+        "category": "Electrical & Electronic Parts",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/car-battery.jpg",
+        "blurb": "12V battery sized to your vehicle.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-010",
+        "sku": "GT2-1010",
+        "name": "Alternator",
+        "category": "Electrical & Electronic Parts",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/alternator.jpg",
+        "blurb": "Charging system alternator.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-011",
+        "sku": "GT2-1011",
+        "name": "Radiator",
+        "category": "Cooling System",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/radiator.jpg",
+        "blurb": "Engine cooling radiator.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-012",
+        "sku": "GT2-1012",
+        "name": "Water Pump",
+        "category": "Cooling System",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/water-pump.jpg",
+        "blurb": "Coolant pump with gasket.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-013",
+        "sku": "GT2-1013",
+        "name": "Headlamp Assembly",
+        "category": "Lighting System",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/headlamp.jpg",
+        "blurb": "Left or right headlamp unit.",
+        "tags": [],
+        "featured": false
+      },
+      {
+        "id": "part-014",
+        "sku": "GT2-1014",
+        "name": "Side Mirror",
+        "category": "Body & Exterior Parts",
+        "brand": "",
+        "fitment": [],
+        "price": null,
+        "stock": null,
+        "unit": "",
+        "image": "/assets/parts/side-mirror.jpg",
+        "blurb": "Door mirror assembly.",
+        "tags": [],
+        "featured": false
+      }
+    ],
+    "packages": [
+      {
+        "id": "kit-1",
+        "name": "Oil Service Kit",
+        "tier": "Kit",
+        "forFuel": "ICE",
+        "price": null,
+        "duration": "",
+        "summary": "The parts for a routine oil change.",
+        "includes": [
+          "Engine oil filter",
+          "Engine oil to your car's grade",
+          "Sump plug washer"
+        ],
+        "popular": false,
+        "image": "/assets/placeholder.png"
+      },
+      {
+        "id": "kit-2",
+        "name": "Major Service Kit",
+        "tier": "Kit",
+        "forFuel": "ICE",
+        "price": null,
+        "duration": "",
+        "summary": "Filters and ignition parts for a major service.",
+        "includes": [
+          "Oil, air, cabin and fuel filters",
+          "Spark plug set",
+          "Engine oil to your car's grade"
+        ],
+        "popular": false,
+        "image": "/assets/placeholder.png"
+      },
+      {
+        "id": "kit-3",
+        "name": "Front Brake Kit",
+        "tier": "Kit",
+        "forFuel": "Both",
+        "price": null,
+        "duration": "",
+        "summary": "Everything for a front brake refresh.",
+        "includes": [
+          "Front pad set",
+          "Pair of front discs",
+          "Brake fluid"
+        ],
+        "popular": false,
+        "image": "/assets/placeholder.png"
+      },
+      {
+        "id": "kit-4",
+        "name": "Cooling System Kit",
+        "tier": "Kit",
+        "forFuel": "Both",
+        "price": null,
+        "duration": "",
+        "summary": "Parts to prepare the cooling system for summer.",
+        "includes": [
+          "Coolant",
+          "Thermostat",
+          "Radiator hoses"
+        ],
+        "popular": false,
+        "image": "/assets/placeholder.png"
+      },
+      {
+        "id": "kit-5",
+        "name": "AC Comfort Kit",
+        "tier": "Kit",
+        "forFuel": "Both",
+        "price": null,
+        "duration": "",
+        "summary": "Common AC service parts.",
+        "includes": [
+          "Cabin filter",
+          "AC drive belt",
+          "O-ring seal set"
+        ],
+        "popular": false,
+        "image": "/assets/placeholder.png"
+      },
+      {
+        "id": "kit-6",
+        "name": "Suspension Refresh Kit",
+        "tier": "Kit",
+        "forFuel": "Both",
+        "price": null,
+        "duration": "",
+        "summary": "Wear items for one axle.",
+        "includes": [
+          "Pair of shock absorbers",
+          "Mounts and bushings",
+          "Stabiliser links"
+        ],
+        "popular": false,
+        "image": "/assets/placeholder.png"
+      }
+    ],
+    "blog": [
+      {
+        "id": "post-1",
+        "cat": "Buying guide",
+        "title": "Where to find your VIN, and why it matters",
+        "excerpt": "The 17-character VIN identifies your exact variant. Send it with your request and the wrong part is far less likely."
+      },
+      {
+        "id": "post-2",
+        "cat": "Buying guide",
+        "title": "OEM or aftermarket: what to ask before you buy",
+        "excerpt": "Ask who made the part, what warranty it carries and whether it needs coding or calibration after fitting."
+      },
+      {
+        "id": "post-3",
+        "cat": "Maintenance",
+        "title": "Summer checks for UAE drivers",
+        "excerpt": "Look at coolant level, battery age, tyre pressures and AC performance before the hottest months."
+      }
+    ]
+  }
+}
