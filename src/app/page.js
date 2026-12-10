@@ -1,5 +1,5 @@
 import React from "react";
-import { Workshop } from "@/components/workshop/Workshop";
+import { PhotoWorkshop } from "@/components/workshop/PhotoWorkshop";
 import { PartFinder } from "@/components/PartFinder";
 import { PartShowcase } from "@/components/PartShowcase";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
@@ -29,7 +29,7 @@ const CATEGORIES = [
 export default function Home() {
   return (
     <div className="home">
-      <Workshop />
+      <PhotoWorkshop />
 
       <div className="marquee">
         <div className="marquee-track">

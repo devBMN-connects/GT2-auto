@@ -3,10 +3,6 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import { buildCar } from "./car";
@@ -52,9 +48,9 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
     }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const light = window.matchMedia("(max-width: 900px)").matches;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.5 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.5 : 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = !light;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     box.appendChild(renderer.domElement);
@@ -71,10 +67,11 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const environment = pmrem.fromScene(scene, 0.02);
+    room.softboxes.visible = false;
     scene.environment = environment.texture;
-    scene.environmentIntensity = 0.85;
+    scene.environmentIntensity = 0.95;
 
-    const key = new THREE.SpotLight(0xfff0dc, 200, 30, 0.62, 0.9, 1.6);
+    const key = new THREE.SpotLight(0xfff6ec, 95, 30, 0.62, 0.9, 1.6);
     key.position.set(3.5, 6.5, 4.5);
     key.target.position.set(0, 0.4, 0);
     key.castShadow = !light;
@@ -82,15 +79,15 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
     key.shadow.bias = -0.0004;
     key.shadow.radius = 4;
     scene.add(key, key.target);
-    const rim = new THREE.SpotLight(0x7fb0ff, 120, 30, 0.7, 0.9, 1.6);
+    const rim = new THREE.SpotLight(0xc4d8ff, 70, 30, 0.7, 0.9, 1.6);
     rim.position.set(-5, 4.5, -4.5);
     rim.target.position.set(0, 0.8, 0);
     scene.add(rim, rim.target);
-    const fill = new THREE.RectAreaLight(0xfff1d8, 3.2, 6, 2.2);
+    const fill = new THREE.RectAreaLight(0xffffff, 1.8, 6, 2.2);
     fill.position.set(-4.5, 2.4, 3.5);
     fill.lookAt(0, 0.7, 0);
     scene.add(fill);
-    const green = new THREE.PointLight(0x1fd673, 18, 9, 2);
+    const green = new THREE.PointLight(0x1fd673, 2.5, 9, 2);
     green.position.set(0, 1.3, -7.6);
     scene.add(green);
 
@@ -100,26 +97,6 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
       mirror.position.set(0, -0.004, -1);
       scene.add(mirror);
     }
-
-    // ---- cinematic atmosphere: drifting dust in the light, faint volumetric beams
-    const dustGeo = new THREE.BufferGeometry();
-    const DUST = light ? 120 : 420;
-    const dp = new Float32Array(DUST * 3);
-    for (let i = 0; i < DUST; i++) { dp[i * 3] = (Math.random() - 0.5) * 12; dp[i * 3 + 1] = Math.random() * 4.5; dp[i * 3 + 2] = (Math.random() - 0.5) * 12; }
-    dustGeo.setAttribute("position", new THREE.BufferAttribute(dp, 3));
-    const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xfff1d8, size: 0.022, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
-    scene.add(dust);
-    const beamTex = (() => {
-      const c = document.createElement("canvas"); c.width = 4; c.height = 128;
-      const g = c.getContext("2d"); const gr = g.createLinearGradient(0, 0, 0, 128);
-      gr.addColorStop(0, "rgba(255,240,220,0.5)"); gr.addColorStop(1, "rgba(255,240,220,0)");
-      g.fillStyle = gr; g.fillRect(0, 0, 4, 128);
-      return new THREE.CanvasTexture(c);
-    })();
-    const beam = new THREE.Mesh(new THREE.ConeGeometry(2.6, 6.8, 40, 1, true).translate(0, -3.4, 0), new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, opacity: 0.07, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
-    beam.position.copy(key.position);
-    beam.lookAt(0, 0.4, 0); beam.rotateX(-Math.PI / 2);
-    scene.add(beam);
 
     // ---- the car
     let car = { group: new THREE.Group(), bonnet: new THREE.Group(), materials: [], wheels: [] };
@@ -184,18 +161,9 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
       width = box.clientWidth || 1;
       height = box.clientHeight || 1;
       renderer.setSize(width, height);
-      composer?.setPixelRatio(renderer.getPixelRatio());
-      composer?.setSize(width, height);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
     };
-    let composer = null;
-    if (!light) {
-      composer = new EffectComposer(renderer);
-      composer.addPass(new RenderPass(scene, camera));
-      composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.12, 0.35, 0.97));
-      composer.addPass(new OutputPass());
-    }
     const sizes = new ResizeObserver(resize);
     sizes.observe(box);
     resize();
@@ -312,12 +280,15 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
       controls.update();
       if (camera.position.y < 0.2) camera.position.y = 0.2;
 
-      // The car goes see-through and the bonnet lifts when a zone with an engine bay is open.
-      now.xray += ((spec ? 1 : 0) - now.xray) * k;
+      // The bonnet lifts for the engine bay. Zones that fly parts out turn the car see-through;
+      // popup zones keep it solid and show photos instead.
+      const flyOut = spec && !spec.popup;
+      now.xray += ((flyOut ? 1 : 0) - now.xray) * k;
       now.open += ((spec?.bonnet ? 1 : 0) - now.open) * k;
       const wide = width > 900;
-      now.shift += ((spec && wide ? 0.17 : 0) - now.shift) * k;
-      car.bonnet.rotation.x = -1.15 * ease(now.open);
+      now.shift += ((flyOut && wide ? 0.17 : 0) - now.shift) * k;
+      car.bonnet.rotation.x = -0.9 * ease(now.open);
+      if (car.bay) car.bay.visible = now.open > 0.01;
       car.materials.forEach((m, i) => {
         const o = carBase[i] * (1 - 0.8 * now.xray);
         m.opacity = o;
@@ -327,7 +298,7 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
 
       // Parts fly out of the car into their layout, or back in.
       for (const s of stage) {
-        const on = spec && s.zone === spec && !(itemKey && itemKey !== s.spec.key && false);
+        const on = flyOut && s.zone === spec;
         s.appear += ((on ? 1 : 0) - s.appear) * k;
         const e = ease(Math.min(1, s.appear));
         const active = itemKey === s.spec.key;
@@ -369,11 +340,9 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
         if (el) place(el, s.holder.position.clone().add(new THREE.Vector3(0, s.spec.display * 0.32 + 0.06, 0)), s.appear < 0.6);
       }
 
-      dust.rotation.y += dt * 0.01;
-      const dpos = dustGeo.attributes.position; for (let i = 0; i < DUST; i += 3) { dpos.array[i * 3 + 1] += dt * 0.03; if (dpos.array[i * 3 + 1] > 4.5) dpos.array[i * 3 + 1] = 0; } dpos.needsUpdate = true;
-      key.intensity = 200 + (spec ? 40 : 0);
-      if (composer) composer.render();
-      else renderer.render(scene, camera);
+      key.intensity = 95 + (spec ? 20 : 0);
+      // Rendering straight to the canvas keeps the browser's anti-aliasing, so edges stay sharp.
+      renderer.render(scene, camera);
       if (!ready && time > 0.2) { ready = true; onReady?.(); }
     });
 
@@ -390,8 +359,6 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
         const list = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
         list.forEach((m) => { m.map?.dispose(); m.dispose?.(); });
       });
-      composer?.passes.forEach((p) => p.dispose?.());
-      composer?.dispose();
       environment.dispose();
       pmrem.dispose();
       renderer.dispose();

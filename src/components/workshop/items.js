@@ -215,13 +215,15 @@ function fuelTank() {
 
 // ---------------------------------------------------------------- zones and items
 const BAY = (x, y, z) => [x * 0.38, 0.3 + (y + 1.0) * 0.38, 1.5 + z * 0.38];
-const bayItem = (key, name, category, text, build, old, display = 0.95) => ({ key, name, category, text, build, anchor: BAY(...old), home: 0.38, display });
+// A missing file shows "Photo coming soon"; add it to public/bonnet/ and it appears.
+const BAY_PHOTOS = { engine: "engine", transmission: "gear-box", turbo: "turbocharger", intercooler: "intercooler", radiator: "radiator", ac: "ac-compressor", ecu: "ecu-fuse-box", airbox: "air-filter", brakes: "brake-booster", coolant: "coolant-tank" };
+const bayItem = (key, name, category, text, build, old, display = 0.95) => ({ key, photo: `/bonnet/${BAY_PHOTOS[key]}.jpg`, name, category, text, build, anchor: BAY(...old), home: 0.38, display });
 
 export const ZONES = [
   {
     key: "bay", label: "Engine bay", pin: [0, 1.0, 1.5], title: "Under the bonnet",
-    text: "Everything under the bonnet, pulled apart so you can see each part.",
-    camera: [2.6, 3.3, 7.6], target: [0, 0.9, 1.2], grid: { pull: 0.4, lift: 1.1, gap: 0.78, cols: 5 }, bonnet: true,
+    text: "Pick a part and ask us about it on WhatsApp.",
+    camera: [2.0, 2.65, 4.35], target: [0, 0.95, 1.35], grid: { pull: 0.4, lift: 1.1, gap: 0.78, cols: 5 }, bonnet: true, popup: true,
     items: [
       bayItem("engine", "Engine parts", "Engine Parts", "Gaskets, belts, plugs, coils and alternators.", buildEngine, [0, -0.39, -0.05], 0.95),
       bayItem("transmission", "Gearbox", "Transmission & Gearbox", "Gearboxes, clutches and driveshafts.", buildTransmission, [-0.95, -0.6, 0.12], 0.9),
@@ -238,74 +240,80 @@ export const ZONES = [
   {
     key: "front", label: "Front end", pin: [0, 0.62, 2.46], title: "Front end",
     text: "Lamps, bumper and grille parts for the nose of the car.",
-    camera: [2.75, 1.20, 6.12], target: [0, 0.55, 2.2], grid: { pull: 0.5, lift: 0.15, gap: 0.8, cols: 4 },
+    camera: [2.75, 1.20, 6.12], target: [0, 0.55, 2.2], grid: { pull: 0.5, lift: 0.15, gap: 0.8, cols: 4 }, popup: true,
     items: [
-      { key: "headlamp", name: "Headlamp", category: "Lighting System", text: "LED and xenon headlamps, left or right.", build: lampUnit, anchor: [0.7, 0.64, 2.4], home: 0.3, display: 0.55 },
-      { key: "foglamp", name: "Fog lamp", category: "Lighting System", text: "Fog lamps, bulbs and indicators.", build: fogLamp, anchor: [0.95, 0.36, 2.3], home: 0.16, display: 0.4 },
-      { key: "bumper", name: "Front bumper", category: "Body & Exterior Parts", text: "Bumper covers, splitters and trim.", build: bumperCover, anchor: [0, 0.4, 2.42], home: 0.35, display: 0.5 },
-      { key: "grille", name: "Grille & intake", category: "Body & Exterior Parts", text: "Grilles, intake panels and badges.", build: grille, anchor: [0, 0.45, 2.44], home: 0.3, display: 0.55 },
+      { key: "headlamp", photo: "/front-end/headlamp.jpg", name: "Headlamp", category: "Lighting System", text: "LED and xenon headlamps, left or right.", build: lampUnit, anchor: [0.7, 0.64, 2.4], home: 0.3, display: 0.55 },
+      { key: "foglamp", photo: "/front-end/fog-lamp.jpg", name: "Fog lamp", category: "Lighting System", text: "Fog lamps, bulbs and indicators.", build: fogLamp, anchor: [0.95, 0.36, 2.3], home: 0.16, display: 0.4 },
+      { key: "bumper", photo: "/front-end/bumper.jpg", name: "Front bumper", category: "Body & Exterior Parts", text: "Bumper covers, splitters and trim.", build: bumperCover, anchor: [0, 0.4, 2.42], home: 0.35, display: 0.5 },
+      { key: "grille", photo: "/front-end/grille.jpg", name: "Grille & intake", category: "Body & Exterior Parts", text: "Grilles, intake panels and badges.", build: grille, anchor: [0, 0.45, 2.44], home: 0.3, display: 0.55 },
     ],
   },
   {
     key: "wheels", label: "Wheels & brakes", pin: [0.85, 0.42, 1.5], title: "Wheels, brakes and suspension",
     text: "The parts around the wheel: brakes, suspension and steering.",
     camera: [4.91, 1.23, 4.40], target: [0.7, 0.5, 1.5], grid: { pull: 0.5, lift: 0.15, gap: 0.72, cols: 4 },
+    popup: true,
     items: [
-      { key: "wheel", name: "Alloy wheel", category: "Car Accessories", text: "Alloy wheels, tyres and centre caps.", build: () => buildWheel(1), anchor: [0.78, 0.36, 1.5], home: 1, display: 1.15 },
-      { key: "brakekit", name: "Brake disc & caliper", category: "Brake System", text: "Discs, pads, calipers and brake fluid.", build: brakeKit, anchor: [0.7, 0.36, 1.5], home: 0.45, display: 0.8 },
-      { key: "strut", name: "Strut & spring", category: "Suspension & Steering", text: "Struts, coil springs, arms and bushes.", build: buildStrut, anchor: [0.5, 0.55, 1.15], home: 0.2, display: 0.55 },
-      { key: "rack", name: "Steering rack", category: "Suspension & Steering", text: "Steering racks, tie rods and joints.", build: steeringRack, anchor: [0, 0.32, 1.35], home: 0.4, display: 0.55 },
+      { key: "wheel", photo: "/wheel/alloy-wheel.jpg", name: "Alloy wheel", category: "Car Accessories", text: "Alloy wheels, tyres and centre caps.", build: () => buildWheel(1), anchor: [0.78, 0.36, 1.5], home: 1, display: 1.15 },
+      { key: "brakekit", photo: "/wheel/brake-disk.jpg", name: "Brake disc & caliper", category: "Brake System", text: "Discs, pads, calipers and brake fluid.", build: brakeKit, anchor: [0.7, 0.36, 1.5], home: 0.45, display: 0.8 },
+      { key: "strut", photo: "/wheel/strut-and-spring.jpg", name: "Strut & spring", category: "Suspension & Steering", text: "Struts, coil springs, arms and bushes.", build: buildStrut, anchor: [0.5, 0.55, 1.15], home: 0.2, display: 0.55 },
+      { key: "rack", photo: "/wheel/steerin-rack.jpg", name: "Steering rack", category: "Suspension & Steering", text: "Steering racks, tie rods and joints.", build: steeringRack, anchor: [0, 0.32, 1.35], home: 0.4, display: 0.55 },
     ],
   },
   {
     key: "body", label: "Body panels", pin: [0.96, 0.75, -0.3], title: "Body and exterior",
     text: "Panels, mirrors and trim along the side of the car.",
     camera: [5.40, 1.38, 0.34], target: [0.9, 0.8, -0.1], grid: { pull: 0.5, lift: 0.15, gap: 0.8, cols: 3 },
+    popup: true,
     items: [
-      { key: "mirror", name: "Door mirror", category: "Body & Exterior Parts", text: "Mirrors, glass and indicator repeaters.", build: mirror, anchor: [1.05, 0.98, 0.3], home: 0.2, display: 0.5 },
-      { key: "handle", name: "Door handle", category: "Body & Exterior Parts", text: "Door handles, locks and seals.", build: doorHandle, anchor: [0.95, 0.8, -0.12], home: 0.25, display: 0.55 },
-      { key: "fender", name: "Wing panel", category: "Body & Exterior Parts", text: "Wings, bonnets, doors and trim.", build: fender, anchor: [0.9, 0.7, 1.5], home: 0.4, display: 0.6 },
+      { key: "mirror", photo: "/body-exterior/door-mirror.jpg", name: "Door mirror", category: "Body & Exterior Parts", text: "Mirrors, glass and indicator repeaters.", build: mirror, anchor: [1.05, 0.98, 0.3], home: 0.2, display: 0.5 },
+      { key: "handle", photo: "/body-exterior/door-handle.jpg", name: "Door handle", category: "Body & Exterior Parts", text: "Door handles, locks and seals.", build: doorHandle, anchor: [0.95, 0.8, -0.12], home: 0.25, display: 0.55 },
+      { key: "fender", photo: "/body-exterior/wing-panel.webp", name: "Wing panel", category: "Body & Exterior Parts", text: "Wings, bonnets, doors and trim.", build: fender, anchor: [0.9, 0.7, 1.5], home: 0.4, display: 0.6 },
     ],
   },
   {
     key: "cabin", label: "Cabin", pin: [0, 1.15, 0.45], title: "Interior",
     text: "Seats, steering wheel and the cabin accessories.",
     camera: [4.21, 3.20, 3.91], target: [0, 0.95, -0.3], grid: { pull: 0.5, lift: 0.15, gap: 0.8, cols: 4 },
+    popup: true,
     items: [
-      { key: "seat", name: "Seat", category: "Interior Accessories", text: "Seats, seat covers and trim.", build: seat, anchor: [-0.4, 0.6, -0.25], home: 0.8, display: 0.9 },
-      { key: "wheelcover", name: "Steering wheel", category: "Interior Accessories", text: "Steering wheels and covers.", build: steeringWheel, anchor: [0.38, 0.98, 0.12], home: 0.4, display: 0.5 },
-      { key: "screen", name: "Display unit", category: "Interior Accessories", text: "Screens, trims and cabin electronics.", build: screenUnit, anchor: [0, 1.0, 0.22], home: 0.4, display: 0.55 },
-      { key: "mat", name: "Floor mats", category: "Interior Accessories", text: "Floor mats and boot liners.", build: floorMat, anchor: [0, 0.31, -0.5], home: 0.8, display: 0.9 },
+      { key: "seat", photo: "/cabin/seat.jpg", name: "Seat", category: "Interior Accessories", text: "Seats, seat covers and trim.", build: seat, anchor: [-0.4, 0.6, -0.25], home: 0.8, display: 0.9 },
+      { key: "wheelcover", photo: "/cabin/steering-wheel.jpg", name: "Steering wheel", category: "Interior Accessories", text: "Steering wheels and covers.", build: steeringWheel, anchor: [0.38, 0.98, 0.12], home: 0.4, display: 0.5 },
+      { key: "screen", photo: "/cabin/car-display-unit.jpg", name: "Display unit", category: "Interior Accessories", text: "Screens, trims and cabin electronics.", build: screenUnit, anchor: [0, 1.0, 0.22], home: 0.4, display: 0.55 },
+      { key: "mat", photo: "/cabin/floor-mats.webp", name: "Floor mats", category: "Interior Accessories", text: "Floor mats and boot liners.", build: floorMat, anchor: [0, 0.31, -0.5], home: 0.8, display: 0.9 },
     ],
   },
   {
     key: "roof", label: "Roof", pin: [0, 1.5, -0.55], title: "Roof and accessories",
     text: "Roof boxes, racks and other everyday accessories.",
     camera: [3.77, 4.15, 3.42], target: [0, 1.4, -0.5], grid: { pull: 0.5, lift: 0.15, gap: 0.9, cols: 3 },
+    popup: true,
     items: [
-      { key: "roofbox", name: "Roof box", category: "Car Accessories", text: "Roof boxes, racks and bike carriers.", build: buildRoofBox, anchor: [0, 1.5, -0.5], home: 0.3, display: 0.55 },
-      { key: "bars", name: "Cross bars", category: "Car Accessories", text: "Cross bars and roof rails.", build: crossBars, anchor: [0, 1.46, -0.5], home: 0.55, display: 0.65 },
-      { key: "aerial", name: "Shark-fin aerial", category: "Electrical & Electronic Parts", text: "Aerials, antennas and receivers.", build: aerial, anchor: [0, 1.46, -0.8], home: 0.2, display: 0.5 },
+      { key: "roofbox", photo: "/roof/roof-box.png", name: "Roof box", category: "Car Accessories", text: "Roof boxes, racks and bike carriers.", build: buildRoofBox, anchor: [0, 1.5, -0.5], home: 0.3, display: 0.55 },
+      { key: "bars", photo: "/roof/cross-bars.jpg", name: "Cross bars", category: "Car Accessories", text: "Cross bars and roof rails.", build: crossBars, anchor: [0, 1.46, -0.5], home: 0.55, display: 0.65 },
+      { key: "aerial", photo: "/roof/shark-fin-aerals.avif", name: "Shark-fin aerial", category: "Electrical & Electronic Parts", text: "Aerials, antennas and receivers.", build: aerial, anchor: [0, 1.46, -0.8], home: 0.2, display: 0.5 },
     ],
   },
   {
     key: "rear", label: "Rear & underside", pin: [0, 0.8, -2.46], title: "Rear and underside",
     text: "Tail lamps, exhaust and fuel system parts.",
     camera: [-3.48, 1.93, -6.88], target: [0, 0.55, -2.1], grid: { pull: 0.5, lift: 0.15, gap: 0.85, cols: 4 },
+    popup: true,
     items: [
-      { key: "taillamp", name: "Tail lamp", category: "Lighting System", text: "Tail lamps, brake lights and bulbs.", build: tailLamp, anchor: [0.78, 0.8, -2.44], home: 0.3, display: 0.55 },
-      { key: "muffler", name: "Exhaust & muffler", category: "Fuel & Exhaust System", text: "Mufflers, pipes and catalytic converters.", build: muffler, anchor: [0.3, 0.25, -2.0], home: 0.4, display: 0.55 },
-      { key: "manifold", name: "Manifold & fuel rail", category: "Fuel & Exhaust System", text: "Exhaust manifolds, fuel rails and injectors.", build: buildExhaust, anchor: [0, 0.4, 1.2], home: 0.3, display: 0.5 },
-      { key: "tank", name: "Fuel tank", category: "Fuel & Exhaust System", text: "Fuel tanks, pumps and filters.", build: fuelTank, anchor: [0, 0.3, -1.5], home: 0.5, display: 0.7 },
+      { key: "taillamp", photo: "/rear/tail-lamp.jpg", name: "Tail lamp", category: "Lighting System", text: "Tail lamps, brake lights and bulbs.", build: tailLamp, anchor: [0.78, 0.8, -2.44], home: 0.3, display: 0.55 },
+      { key: "muffler", photo: "/rear/exaust-and-muffler.jpg", name: "Exhaust & muffler", category: "Fuel & Exhaust System", text: "Mufflers, pipes and catalytic converters.", build: muffler, anchor: [0.3, 0.25, -2.0], home: 0.4, display: 0.55 },
+      { key: "manifold", photo: "/rear/manifold-and-fuel-rail.jpg", name: "Manifold & fuel rail", category: "Fuel & Exhaust System", text: "Exhaust manifolds, fuel rails and injectors.", build: buildExhaust, anchor: [0, 0.4, 1.2], home: 0.3, display: 0.5 },
+      { key: "tank", photo: "/rear/fuel-tank.jpg", name: "Fuel tank", category: "Fuel & Exhaust System", text: "Fuel tanks, pumps and filters.", build: fuelTank, anchor: [0, 0.3, -1.5], home: 0.5, display: 0.7 },
     ],
   },
   {
     key: "fluids", label: "Oils & fluids shelf", pin: [3.6, 1.45, -8.45], title: "Oils and treatments",
     text: "Engine oils, fuel additives and engine treatments from the workshop shelf.",
     camera: [2.8, 1.8, -5.2], target: [3.6, 1.3, -8.4], grid: { pull: 1.2, lift: 0.0, gap: 0.8, cols: 3 }, world: true,
+    popup: true,
     items: [
-      { key: "oil", name: "Engine oil", category: "Engine Oils & Fuel Treatments", text: "Engine oils and fuel additives.", build: buildBottles, anchor: [3.1, 1.3, -8.4], home: 0.85, display: 1.3 },
-      { key: "flush", name: "Engine treatments", category: "Engine Treatments", text: "Flushes, cleaners and stop-leak.", build: buildTreatments, anchor: [3.6, 1.9, -8.4], home: 1.0, display: 1.7 },
+      { key: "oil", photo: "/assets/categories/engine-oils.jpg", name: "Engine oil", category: "Engine Oils & Fuel Treatments", text: "Engine oils and fuel additives.", build: buildBottles, anchor: [3.1, 1.3, -8.4], home: 0.85, display: 1.3 },
+      { key: "flush", photo: "/assets/categories/engine-treatments.jpg", name: "Engine treatments", category: "Engine Treatments", text: "Flushes, cleaners and stop-leak.", build: buildTreatments, anchor: [3.6, 1.9, -8.4], home: 1.0, display: 1.7 },
     ],
   },
 ];
