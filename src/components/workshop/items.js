@@ -215,13 +215,15 @@ function fuelTank() {
 
 // ---------------------------------------------------------------- zones and items
 const BAY = (x, y, z) => [x * 0.38, 0.3 + (y + 1.0) * 0.38, 1.5 + z * 0.38];
-const bayItem = (key, name, category, text, build, old, display = 0.95) => ({ key, name, category, text, build, anchor: BAY(...old), home: 0.38, display });
+// A missing file shows "Photo coming soon"; add it to public/bonnet/ and it appears.
+const BAY_PHOTOS = { engine: "engine", transmission: "gear-box", turbo: "turbocharger", intercooler: "intercooler", radiator: "radiator", ac: "ac-compressor", ecu: "ecu-fuse-box", airbox: "air-filter", brakes: "brake-booster", coolant: "coolant-tank" };
+const bayItem = (key, name, category, text, build, old, display = 0.95) => ({ key, photo: `/bonnet/${BAY_PHOTOS[key]}.jpg`, name, category, text, build, anchor: BAY(...old), home: 0.38, display });
 
 export const ZONES = [
   {
     key: "bay", label: "Engine bay", pin: [0, 1.0, 1.5], title: "Under the bonnet",
-    text: "Everything under the bonnet, pulled apart so you can see each part.",
-    camera: [2.6, 3.3, 7.6], target: [0, 0.9, 1.2], grid: { pull: 0.4, lift: 1.1, gap: 0.78, cols: 5 }, bonnet: true,
+    text: "Pick a part and ask us about it on WhatsApp.",
+    camera: [2.0, 2.65, 4.35], target: [0, 0.95, 1.35], grid: { pull: 0.4, lift: 1.1, gap: 0.78, cols: 5 }, bonnet: true, popup: true,
     items: [
       bayItem("engine", "Engine parts", "Engine Parts", "Gaskets, belts, plugs, coils and alternators.", buildEngine, [0, -0.39, -0.05], 0.95),
       bayItem("transmission", "Gearbox", "Transmission & Gearbox", "Gearboxes, clutches and driveshafts.", buildTransmission, [-0.95, -0.6, 0.12], 0.9),

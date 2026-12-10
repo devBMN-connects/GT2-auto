@@ -312,12 +312,15 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
       controls.update();
       if (camera.position.y < 0.2) camera.position.y = 0.2;
 
-      // The car goes see-through and the bonnet lifts when a zone with an engine bay is open.
-      now.xray += ((spec ? 1 : 0) - now.xray) * k;
+      // The bonnet lifts for the engine bay. Zones that fly parts out turn the car see-through;
+      // popup zones keep it solid and show photos instead.
+      const flyOut = spec && !spec.popup;
+      now.xray += ((flyOut ? 1 : 0) - now.xray) * k;
       now.open += ((spec?.bonnet ? 1 : 0) - now.open) * k;
       const wide = width > 900;
-      now.shift += ((spec && wide ? 0.17 : 0) - now.shift) * k;
-      car.bonnet.rotation.x = -1.15 * ease(now.open);
+      now.shift += ((flyOut && wide ? 0.17 : 0) - now.shift) * k;
+      car.bonnet.rotation.x = -0.9 * ease(now.open);
+      if (car.bay) car.bay.visible = now.open > 0.01;
       car.materials.forEach((m, i) => {
         const o = carBase[i] * (1 - 0.8 * now.xray);
         m.opacity = o;
@@ -327,7 +330,7 @@ export default function WorkshopScene({ zone, item, onZone, onItem, onReady, pin
 
       // Parts fly out of the car into their layout, or back in.
       for (const s of stage) {
-        const on = spec && s.zone === spec && !(itemKey && itemKey !== s.spec.key && false);
+        const on = flyOut && s.zone === spec;
         s.appear += ((on ? 1 : 0) - s.appear) * k;
         const e = ease(Math.min(1, s.appear));
         const active = itemKey === s.spec.key;

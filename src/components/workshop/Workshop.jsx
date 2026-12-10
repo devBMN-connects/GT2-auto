@@ -4,6 +4,7 @@ import React, { useRef, useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { ZONES, ZONE_BY_KEY } from "./items";
 import { askFor } from "@/lib/business";
+import { PartsPopup } from "./PartsPopup";
 
 const Scene = dynamic(() => import("./WorkshopScene"), { ssr: false });
 
@@ -63,7 +64,9 @@ export function Workshop() {
         ))}
       </nav>
 
-      {spec && (
+      {spec?.popup && <PartsPopup key={spec.key} spec={spec} onClose={() => open(spec.key)} />}
+
+      {spec && !spec.popup && (
         <aside className="ws-panel">
           <button type="button" className="ws-close" onClick={() => open(zone)}>← Back to the workshop</button>
           <h2>{picked ? picked.name : spec.title}</h2>
