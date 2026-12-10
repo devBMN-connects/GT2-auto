@@ -81,7 +81,17 @@ export function loadCar() {
               m.depthWrite = false;
               m.userData.base = 0.86;
             }
-            m.envMapIntensity = 1.1;
+            // The body paint carries a fine carbon weave that shimmers at screen size.
+            if (/PaintTNR/.test(m.name)) {
+              m.normalMap = null;
+              m.metalness = 0.65;
+              m.roughness = 0.3;
+              m.color.setRGB(0.5, 0.52, 0.55);
+            }
+            // Perfect mirrors turn every lamp into a hard glare spot.
+            if (m.roughness < 0.12 && !m.transparent) m.roughness = 0.12;
+            for (const t of [m.map, m.normalMap, m.roughnessMap]) if (t) t.anisotropy = 8;
+            m.envMapIntensity = 1;
             materials.add(m);
           });
         });
