@@ -539,7 +539,7 @@ html::-webkit-scrollbar { display: none; }
 @keyframes ws-pulse { to { box-shadow: 0 0 0 14px rgba(92,240,160,0); } }
 .ws-label { position: absolute; left: 0; top: 0; z-index: 3; transform: translate(-999px,-999px); margin: 0 0 0 0; translate: -50% -100%; padding: 0.25rem 0.6rem; font: inherit; font-size: 0.75rem; color: #fff; background: rgba(8,12,18,0.78); border: 1px solid rgba(111,214,255,0.5); border-radius: 6px; cursor: pointer; white-space: nowrap; opacity: 0; transition: opacity 0.3s, background 0.2s; }
 .ws-label.on, .ws-label:hover { background: #0f7a3e; border-color: #5cf0a0; }
-.ws-chips { position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 4; display: flex; gap: 0.4rem; max-width: calc(100% - 1.5rem); overflow-x: auto; padding: 0.4rem; background: rgba(0,0,0,0.55); backdrop-filter: blur(10px); border-radius: 99px; }
+.ws-chips { width: max-content; position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 4; display: flex; gap: 0.4rem; max-width: calc(100% - 1.5rem); overflow-x: auto; padding: 0.4rem; background: rgba(0,0,0,0.55); backdrop-filter: blur(10px); border-radius: 99px; }
 .ws-chips button { flex: none; padding: 0.4rem 0.85rem; border: 0; border-radius: 99px; background: transparent; color: #ddd; font: inherit; font-size: 0.8rem; cursor: pointer; }
 .ws-chips button.on, .ws-chips button:hover { background: #0f7a3e; color: #fff; }
 .ws-panel { position: absolute; z-index: 5; top: 1rem; right: 1rem; bottom: 4.6rem; width: min(22rem, calc(100% - 2rem)); overflow-y: auto; padding: 1.2rem; background: rgba(10,14,20,0.82); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; }
@@ -575,7 +575,6 @@ html:has(.ws-pop[open]) { overflow: hidden; }
 .ws-card:hover { border-color: #5cf0a0; }
 .ws-shot { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: #fff; cursor: zoom-in; overflow: hidden; }
 .ws-shot img { width: 100%; height: 100%; object-fit: contain; }
-.ws-shot.is-empty { background: #151b24; color: #8b97a5; font: inherit; font-size: 0.8rem; cursor: default; }
 .ws-card-body { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.7rem; }
 .ws-card-body b { font-size: 0.95rem; }
 .ws-card-body small { opacity: 0.65; font-size: 0.75rem; line-height: 1.35; }
@@ -588,3 +587,30 @@ html:has(.ws-pop[open]) { overflow: hidden; }
   .ws-pop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; padding: 0.7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ws-pop[open] { animation: none; } }
+
+/* Photo garage: one photograph with clickable zones. The stage always keeps the photo's
+   shape, so the dots and click areas stay on the car at any screen size. */
+.workshop.photo { container-type: size; }
+.pw-frame { position: absolute; inset: 0; overflow: hidden; }
+.pw-stage { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; translate: -50% -50%; transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1), transform-origin 1.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.pw-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pw-hits { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pw-hits g { cursor: pointer; }
+.pw-hits polygon { fill: transparent; stroke: transparent; stroke-width: 2; stroke-linejoin: round; transition: fill 0.25s, stroke 0.25s; }
+.pw-hits g.on polygon { fill: rgba(31,214,115,0.14); stroke: #5cf0a0; }
+.workshop.photo .workshop-vignette { background: linear-gradient(105deg, rgba(0,0,0,0.72), rgba(0,0,0,0.25) 32%, transparent 48%), linear-gradient(to top, rgba(0,0,0,0.55), transparent 22%); }
+.pw-sign { position: absolute; translate: -50% -50%; text-align: center; white-space: nowrap; pointer-events: none; font: italic 900 4.2cqw/1 "Arial Black", Impact, sans-serif; color: #fff; text-shadow: 0 0 0.08em #c9ffe0, 0 0 0.35em #1fd673, 0 0 0.9em #0f7a3e; }
+.pw-sign small { display: block; margin-top: 0.15em; font-size: 0.52em; }
+.workshop.photo .ws-pin:hover span, .workshop.photo .ws-pin.on span { background: #0f7a3e; }
+@media (max-width: 900px) {
+  /* Show the whole car instead of cropping it to a tall screen. */
+  .workshop.photo { height: auto; min-height: 0; container-type: inline-size; display: flex; flex-direction: column; }
+  .workshop.photo .workshop-title { position: static; order: -1; padding: 1.1rem 1rem; }
+  .workshop.photo .pw-frame { position: relative; aspect-ratio: 16 / 9; }
+  .workshop.photo .pw-stage { width: 100%; }
+  .workshop.photo .workshop-vignette { display: none; }
+  .workshop.photo .ws-pin span { display: none; }
+  .workshop.photo .ws-chips { position: static; transform: none; order: 2; margin: 0.8rem auto; }
+  .workshop.photo .ws-panel { position: static; order: 3; max-height: none; margin: 0 0.5rem 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pw-stage { transition: none; } }

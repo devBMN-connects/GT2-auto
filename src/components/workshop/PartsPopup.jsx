@@ -20,6 +20,8 @@ export function PartsPopup({ spec, onClose }) {
   }, []);
 
   const close = () => dialog.current.close();
+  // A part with no photo file gets no card; add the file and it appears.
+  const parts = spec.items.filter((it) => it.photo && !missing[it.key]);
   const ask = (name) => (
     <a className="ws-cta" href={askFor(name)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
   );
@@ -35,7 +37,7 @@ export function PartsPopup({ spec, onClose }) {
     >
       <header className="ws-pop-head">
         <div>
-          <span className="ws-kicker">{zoomed ? spec.title : `${spec.items.length} parts`}</span>
+          <span className="ws-kicker">{zoomed ? spec.title : `${parts.length} parts`}</span>
           <h2 id="ws-pop-title">{zoomed ? zoomed.name : spec.title}</h2>
         </div>
         <button type="button" className="ws-pop-x" onClick={close} aria-label="Close">×</button>
@@ -50,15 +52,11 @@ export function PartsPopup({ spec, onClose }) {
         </div>
       ) : (
         <ul className="ws-pop-grid">
-          {spec.items.map((it) => (
+          {parts.map((it) => (
             <li key={it.key} className="ws-card">
-              {missing[it.key] ? (
-                <div className="ws-shot is-empty">Photo coming soon</div>
-              ) : (
-                <button type="button" className="ws-shot" onClick={() => setZoomed(it)} aria-label={`Enlarge ${it.name}`}>
-                  <img src={it.photo} alt={it.name} onError={() => setMissing((m) => ({ ...m, [it.key]: true }))} />
-                </button>
-              )}
+              <button type="button" className="ws-shot" onClick={() => setZoomed(it)} aria-label={`Enlarge ${it.name}`}>
+                <img src={it.photo} alt={it.name} onError={() => setMissing((m) => ({ ...m, [it.key]: true }))} />
+              </button>
               <div className="ws-card-body">
                 <b>{it.name}</b>
                 <small>{it.text}</small>
